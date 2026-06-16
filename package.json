@@ -1,0 +1,47 @@
+{
+  "name": "command-genius",
+  "productName": "Command Genius",
+  "version": "0.1.0",
+  "description": "Plain-English command launcher for Windows",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@xterm/xterm": "^5.5.0"
+  },
+  "build": {
+    "appId": "com.johnsamuelgroup.commandgenius",
+    "productName": "Command Genius",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "src/**/*",
+      "node_modules/@xterm/xterm/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

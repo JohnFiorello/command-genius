@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Genius</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">Command Genius</div>
+      <div class="tagline">Plain-English command launcher for Windows</div>
+    </div>
+    <div class="topbar-actions">
+      <button id="saveOutputBtn" class="secondary-btn">Save Output</button>
+      <button id="buyCoffeeBtn" class="secondary-btn">Buy Me a Coffee</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="left-panel">
+      <section class="card">
+        <h2>Ask Command Genius</h2>
+        <textarea id="promptInput" placeholder="Examples: what's my mac address | flush dns | ping openai.com"></textarea>
+        <div class="row gap">
+          <button id="runBtn" type="button">Run</button>
+          <button id="clearBtn" type="button" class="secondary-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Status</h2>
+        <div id="statusBox" class="mono-block">Waiting for input.</div>
+      </section>
+
+      <section class="card">
+        <h2>Risk</h2>
+        <div id="riskBadge" class="badge badge-muted">None</div>
+      </section>
+
+      <section class="card">
+        <h2>Planned Command</h2>
+        <div id="plannedCommand" class="mono-block">Nothing yet.</div>
+      </section>
+
+      <section class="card">
+        <h2>Friendly Result</h2>
+        <div id="friendlyResult" class="mono-block">Nothing yet.</div>
+      </section>
+
+      <section class="card">
+        <h2>Command History</h2>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </aside>
+
+    <section class="right-panel">
+      <div class="terminal-toolbar">Terminal Output</div>
+      <div id="terminalFallback" class="terminal-fallback"></div>
+    </section>
+  </main>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>
